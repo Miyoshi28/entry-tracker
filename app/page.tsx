@@ -176,6 +176,15 @@ export default function Home() {
     return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
   });
 
+  // 3日以内に締切が来る、未対応のエントリーを集める
+  const urgentEntries = sorted.filter((e) => {
+    if (e.submitted) return false; // 提出済みは除く
+    if (e.status === "不採用" || e.status === "内定") return false; // 結果が出ているものは除く
+    const diffDays =
+      (new Date(e.deadline).getTime() - Date.now()) / (1000 * 60 * 60 * 24);
+    return diffDays >= 0 && diffDays <= 3; // 締切前〜3日以内
+  });
+
   const getDeadlineTextClass = (entry: Entry) => {
     // ES提出が完了している場合は、緊急度に関わらず落ち着いた色（緑）にする
     if (entry.deadlineType === "エントリーシート締め切り" && entry.submitted) {
@@ -207,6 +216,21 @@ export default function Home() {
   return (
     <div className="max-w-2xl mx-auto p-6">
       <h1 className="text-2xl font-bold mb-6">就活エントリー管理</h1>
+
+      {urgentEntries.length > 0 && (
+        <div className="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3">
+          <p className="font-semibold text-red-700">
+            ⚠️ 3日以内の締切が{urgentEntries.length}件あります
+          </p>
+          <ul className="mt-1 text-sm text-red-700">
+            {urgentEntries.map((e) => (
+              <li key={e.id}>
+                {e.company}（{e.deadlineType}: {formatDeadline(e.deadline)}）
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="flex flex-col gap-3 mb-8 p-4 border rounded-lg">
         <label className="flex flex-col gap-1 text-sm text-gray-600">
