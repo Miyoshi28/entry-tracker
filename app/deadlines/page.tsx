@@ -125,7 +125,8 @@ export default function DeadlinesPage() {
 
   return (
     <div className="max-w-2xl mx-auto p-6">
-      <div className="flex justify-between items-center gap-3 mb-6">
+      <div className="flex items-center gap-3 mb-6">
+      <div className="flex flex-wrap items-center gap-3 mb-6"></div>
         <h1 className="text-xl sm:text-2xl font-bold">締め切り一覧</h1>
         <Link
           href="/"
