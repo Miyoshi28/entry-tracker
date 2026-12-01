@@ -15,7 +15,7 @@ export type Status =
 export type Progress = "審査中" | "通過";
 
 export type DeadlineType =
-  | "エントリーシート締め切り"
+  | "エントリー締め切り"
   | "1次面接日"
   | "2次面接日"
   | "最終面接日";
@@ -52,7 +52,7 @@ export const STATUSES_WITH_PROGRESS: Status[] = [
 export const PROGRESS_OPTIONS: Progress[] = ["審査中", "通過"];
 
 export const DEADLINE_TYPE_OPTIONS: DeadlineType[] = [
-  "エントリーシート締め切り",
+  "エントリー締め切り",
   "1次面接日",
   "2次面接日",
   "最終面接日",

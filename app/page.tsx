@@ -16,7 +16,7 @@ export default function Home() {
   const { entries, setEntries } = useEntries();
 
   const [company, setCompany] = useState("");
-  const [deadlineType, setDeadlineType] = useState<DeadlineType>("エントリーシート締め切り");
+  const [deadlineType, setDeadlineType] = useState<DeadlineType>("エントリー締め切り");
   const [deadlineDate, setDeadlineDate] = useState("");
   const [deadlineTime, setDeadlineTime] = useState("23:59");
   const [status, setStatus] = useState<Status>("エントリー前");
@@ -40,7 +40,7 @@ export default function Home() {
     setEntries([...entries, newEntry]);
     setMessage(`「${company}」を追加しました`);
     setCompany("");
-    setDeadlineType("エントリーシート締め切り");
+    setDeadlineType("エントリー締め切り");
     setDeadlineDate("");
     setDeadlineTime("23:59");
     setStatus("エントリー前");
@@ -60,7 +60,7 @@ export default function Home() {
       </div>
 
       <UrgentBanner entries={entries} />
-      
+
       <div className="flex flex-col gap-3 p-4 border rounded-lg">
         <label className="flex flex-col gap-1 text-sm text-gray-600">
           企業名

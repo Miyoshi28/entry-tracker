@@ -18,7 +18,7 @@ export default function DeadlinesPage() {
   // 編集中のエントリーIDと、編集フォーム用の状態
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editCompany, setEditCompany] = useState("");
-  const [editDeadlineType, setEditDeadlineType] = useState<DeadlineType>("エントリーシート締め切り");
+  const [editDeadlineType, setEditDeadlineType] = useState<DeadlineType>("エントリー締め切り");
   const [editDeadlineDate, setEditDeadlineDate] = useState("");
   const [editDeadlineTime, setEditDeadlineTime] = useState("23:59");
   const [editStatus, setEditStatus] = useState<Status>("エントリー前");
@@ -90,7 +90,7 @@ export default function DeadlinesPage() {
   });
 
   const getDeadlineTextClass = (entry: Entry) => {
-    if (entry.deadlineType === "エントリーシート締め切り" && entry.submitted) {
+    if (entry.deadlineType === "エントリー締め切り" && entry.submitted) {
       return "text-green-600 font-semibold";
     }
 
@@ -127,7 +127,7 @@ export default function DeadlinesPage() {
         </Link>
       </div>
 
-      <UrgentBanner entries={entries} />
+    <UrgentBanner entries={entries} />
 
       <ul className="flex flex-col gap-2">
         {sorted.map((entry) =>
@@ -248,7 +248,7 @@ export default function DeadlinesPage() {
                   >
                     {entry.company}
                   </span>
-                  {entry.deadlineType === "エントリーシート締め切り" && (
+                  {entry.deadlineType === "エントリー締め切り" && (
                     <>
                       <span className="text-sm font-normal text-gray-500">
                         {entry.submitted ? "○" : "未"}
