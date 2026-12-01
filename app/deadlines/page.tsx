@@ -242,7 +242,7 @@ export default function DeadlinesPage() {
               <div>
                 <p className="font-semibold flex items-center gap-2">
                   <span
-                    className="cursor-pointer hover:underline"
+                    className="cursor-pointer hover:underline rounded border border-gray-400 px-2 py-0.5"
                     onClick={() => startEdit(entry)}
                     title="クリックして編集"
                   >
@@ -264,14 +264,17 @@ export default function DeadlinesPage() {
                     </>
                   )}
                 </p>
-                <p className="text-sm">
-                  <span className="text-gray-500">{entry.deadlineType}: </span>
+                                <p className="text-sm mt-1">
+                  <span className="font-bold text-gray-700">
+                    {entry.deadlineType}:{" "}
+                  </span>
                   <span className={getDeadlineTextClass(entry)}>
                     {formatDeadline(entry.deadline)}
                   </span>
-                  <span className="text-gray-500">
-                    　|　選考状況: {formatStatus(entry)}
-                  </span>
+                </p>
+                <p className="text-sm text-gray-500">
+                  <span className="font-bold text-gray-700">選考状況: </span>
+                  {formatStatus(entry)}
                 </p>
               </div>
               <button
