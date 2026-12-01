@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import UrgentBanner from "./UrgentBanner";
 import {
   useEntries,
   STATUS_OPTIONS,
@@ -58,6 +59,8 @@ export default function Home() {
         </Link>
       </div>
 
+      <UrgentBanner entries={entries} />
+      
       <div className="flex flex-col gap-3 p-4 border rounded-lg">
         <label className="flex flex-col gap-1 text-sm text-gray-600">
           企業名

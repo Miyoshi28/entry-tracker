@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import UrgentBanner from "../UrgentBanner";
 import {
   useEntries,
   STATUS_OPTIONS,
@@ -88,15 +89,6 @@ export default function DeadlinesPage() {
     return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
   });
 
-  // 3日以内に締切が来る、未対応のエントリー
-  const urgentEntries = sorted.filter((e) => {
-    if (e.submitted) return false;
-    if (e.status === "不採用" || e.status === "内定") return false;
-    const diffDays =
-      (new Date(e.deadline).getTime() - Date.now()) / (1000 * 60 * 60 * 24);
-    return diffDays >= 0 && diffDays <= 3;
-  });
-
   const getDeadlineTextClass = (entry: Entry) => {
     if (entry.deadlineType === "エントリーシート締め切り" && entry.submitted) {
       return "text-green-600 font-semibold";
@@ -125,8 +117,7 @@ export default function DeadlinesPage() {
 
   return (
     <div className="max-w-2xl mx-auto p-6">
-      <div className="flex items-center gap-3 mb-6">
-      <div className="flex flex-wrap items-center gap-3 mb-6"></div>
+      <div className="flex justify-between items-center gap-3 mb-6">
         <h1 className="text-xl sm:text-2xl font-bold">締め切り一覧</h1>
         <Link
           href="/"
@@ -136,20 +127,7 @@ export default function DeadlinesPage() {
         </Link>
       </div>
 
-      {urgentEntries.length > 0 && (
-        <div className="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3">
-          <p className="font-semibold text-red-700">
-            ⚠️ 3日以内の締切が{urgentEntries.length}件あります
-          </p>
-          <ul className="mt-1 text-sm text-red-700">
-            {urgentEntries.map((e) => (
-              <li key={e.id}>
-                {e.company}（{e.deadlineType}: {formatDeadline(e.deadline)}）
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <UrgentBanner entries={entries} />
 
       <ul className="flex flex-col gap-2">
         {sorted.map((entry) =>
