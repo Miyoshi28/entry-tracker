@@ -237,12 +237,12 @@ export default function DeadlinesPage() {
             // 通常表示モード
             <li
               key={entry.id}
-              className="flex justify-between items-center border rounded-lg px-4 py-3"
+              className="flex justify-between items-center border-2 border-blue-300 rounded-lg px-4 py-3"
             >
               <div>
                 <p className="font-semibold flex items-center gap-2">
                   <span
-                    className="cursor-pointer hover:underline rounded border border-gray-400 px-2 py-0.5"
+                    className="cursor-pointer hover:underline rounded border-2 border-gray-700 px-2 py-0.5 text-blue-600 dark:text-blue-300"
                     onClick={() => startEdit(entry)}
                     title="クリックして編集"
                   >
