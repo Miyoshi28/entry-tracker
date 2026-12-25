@@ -80,3 +80,40 @@ export function useEntries() {
 
   return { entries, setEntries, isLoaded };
 }
+
+// ===== 選考状況（内定・選考中・落選）=====
+
+export type SelectionResult = "選考中" | "内定" | "落選";
+
+export type Selection = {
+  id: string;
+  company: string;
+  result: SelectionResult;
+};
+
+export const SELECTION_RESULT_OPTIONS: SelectionResult[] = [
+  "選考中",
+  "内定",
+  "落選",
+];
+
+// selectionsとlocalStorageを同期する仕組み（useEntriesと同じ作り）
+export function useSelections() {
+  const [selections, setSelections] = useState<Selection[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("selections");
+    if (saved) {
+      setSelections(JSON.parse(saved));
+    }
+    setIsLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    localStorage.setItem("selections", JSON.stringify(selections));
+  }, [selections, isLoaded]);
+
+  return { selections, setSelections, isLoaded };
+}

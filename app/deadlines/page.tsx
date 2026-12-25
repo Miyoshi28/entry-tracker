@@ -5,6 +5,7 @@ import Link from "next/link";
 import UrgentBanner from "../UrgentBanner";
 import {
   useEntries,
+  useSelections,
   STATUS_OPTIONS,
   STATUSES_WITH_PROGRESS,
   PROGRESS_OPTIONS,
@@ -14,6 +15,7 @@ import type { Entry, Status, Progress, DeadlineType } from "../entries";
 
 export default function DeadlinesPage() {
   const { entries, setEntries, isLoaded } = useEntries();
+  const { selections, setSelections } = useSelections();
 
   // 編集中のエントリーIDと、編集フォーム用の状態
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -33,15 +35,25 @@ export default function DeadlinesPage() {
     setEntries(entries.filter((e) => e.id !== id));
   };
 
-  const markSubmitted = (id: string) => {
+    const markSubmitted = (id: string) => {
     const target = entries.find((e) => e.id === id);
     const ok = window.confirm(
       `「${target?.company ?? "このエントリー"}」を提出済みにしますか？`
     );
-    if (!ok) return;
+    if (!ok || !target) return;
+
     setEntries(
       entries.map((e) => (e.id === id ? { ...e, submitted: true } : e))
     );
+
+    // 選考状況一覧に同じ企業がなければ、「選考中」で自動追加する
+    const alreadyExists = selections.some((s) => s.company === target.company);
+    if (!alreadyExists) {
+      setSelections([
+        ...selections,
+        { id: crypto.randomUUID(), company: target.company, result: "選考中" },
+      ]);
+    }
   };
 
   const startEdit = (entry: Entry) => {

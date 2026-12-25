@@ -12,6 +12,7 @@ import {
 } from "./entries";
 import type { Entry, Status, Progress, DeadlineType } from "./entries";
 
+
 export default function Home() {
   const { entries, setEntries } = useEntries();
 
@@ -150,6 +151,13 @@ export default function Home() {
 
         {message && <p className="text-sm text-green-600">{message}</p>}
       </div>
+
+            <Link
+        href="/selections"
+        className="mt-6 inline-block bg-blue-600 text-white text-sm rounded px-4 py-2 hover:bg-blue-700"
+      >
+        選考状況を確認
+      </Link>
     </div>
   );
 }
