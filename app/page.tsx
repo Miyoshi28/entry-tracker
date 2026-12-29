@@ -90,7 +90,7 @@ export default function Home() {
           </label>
 
           <label className="flex flex-col gap-1 text-sm text-gray-600 flex-1">
-            締切時刻（未入力なら23:59）
+            締切時刻
             <input
               className="border rounded px-3 py-2 text-base text-black"
               type="time"
