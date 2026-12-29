@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import UrgentBanner from "./UrgentBanner";
+import PageHeader from "./PageHeader";
 import {
   useEntries,
   STATUS_OPTIONS,
@@ -12,12 +11,13 @@ import {
 } from "./entries";
 import type { Entry, Status, Progress, DeadlineType } from "./entries";
 
-
 export default function Home() {
   const { entries, setEntries } = useEntries();
 
   const [company, setCompany] = useState("");
-  const [deadlineType, setDeadlineType] = useState<DeadlineType>("エントリー締め切り");
+  const [deadlineType, setDeadlineType] = useState<DeadlineType>(
+    DEADLINE_TYPE_OPTIONS[0]
+  );
   const [deadlineDate, setDeadlineDate] = useState("");
   const [deadlineTime, setDeadlineTime] = useState("23:59");
   const [status, setStatus] = useState<Status>("エントリー前");
@@ -41,7 +41,7 @@ export default function Home() {
     setEntries([...entries, newEntry]);
     setMessage(`「${company}」を追加しました`);
     setCompany("");
-    setDeadlineType("エントリー締め切り");
+    setDeadlineType(DEADLINE_TYPE_OPTIONS[0]);
     setDeadlineDate("");
     setDeadlineTime("23:59");
     setStatus("エントリー前");
@@ -50,17 +50,7 @@ export default function Home() {
 
   return (
     <div className="max-w-2xl mx-auto p-6">
-      <div className="flex flex-wrap items-center gap-3 mb-6">
-        <h1 className="text-xl sm:text-2xl font-bold">就活エントリー管理</h1>
-        <Link
-          href="/deadlines"
-          className="shrink-0 whitespace-nowrap bg-blue-600 text-white text-sm rounded px-3 py-2 hover:bg-blue-700"
-        >
-          締め切りを確認
-        </Link>
-      </div>
-
-      <UrgentBanner entries={entries} />
+      <PageHeader entries={entries} />
 
       <div className="flex flex-col gap-3 p-4 border rounded-lg">
         <label className="flex flex-col gap-1 text-sm text-gray-600">
@@ -150,15 +140,6 @@ export default function Home() {
         </button>
 
         {message && <p className="text-sm text-green-600">{message}</p>}
-      </div>
-
-      <div className="mt-6 text-center">
-        <Link
-          href="/selections"
-          className="inline-block bg-blue-600 text-white text-sm rounded px-4 py-2 hover:bg-blue-700"
-        >
-          選考状況を確認
-        </Link>
       </div>
     </div>
   );
