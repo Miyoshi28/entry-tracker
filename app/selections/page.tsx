@@ -9,7 +9,7 @@ export default function SelectionsPage() {
   const { entries } = useEntries();
 
   return (
-    <div className="max-w-2xl mx-auto p-6">
+        <div className="w-full max-w-2xl mx-auto p-6">
       <PageHeader entries={entries} />
       <SelectionList />
     </div>

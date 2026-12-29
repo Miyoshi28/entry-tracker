@@ -49,7 +49,7 @@ export default function Home() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-6">
+        <div className="w-full max-w-2xl mx-auto p-6">
       <PageHeader entries={entries} />
 
       <div className="flex flex-col gap-3 p-4 border rounded-lg">

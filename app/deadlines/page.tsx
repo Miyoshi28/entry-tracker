@@ -127,7 +127,7 @@ export default function DeadlinesPage() {
     entry.progress ? `${entry.status} ${entry.progress}` : entry.status;
 
     return (
-    <div className="max-w-2xl mx-auto p-6">
+        <div className="w-full max-w-2xl mx-auto p-6">
       <PageHeader entries={entries} />
 
       <ul className="flex flex-col gap-2">
