@@ -63,15 +63,29 @@ export default function SelectionList() {
     (a, b) => SORT_ORDER[a.result] - SORT_ORDER[b.result]
   );
 
+    // 内定・落選の件数を数える（1桁のときは「01」のように2桁にそろえる）
+  const offerCount = selections.filter((s) => s.result === "内定").length;
+  const rejectedCount = selections.filter((s) => s.result === "落選").length;
+  const formatCount = (count: number) => String(count).padStart(2, "0");
+
   return (
         <div>
-      <div className="mb-4">
+        <div className="mb-4 flex flex-wrap items-center gap-3">
         <button
           className="shrink-0 whitespace-nowrap bg-blue-600 text-white text-sm rounded px-3 py-2 hover:bg-blue-700"
           onClick={() => setIsFormOpen(!isFormOpen)}
         >
           選考状況追加
         </button>
+                <p className="ml-auto rounded border-2 border-gray-700 px-3 py-1 text-sm font-semibold dark:border-gray-300">
+          <span className="text-yellow-600 dark:text-yellow-400">
+            内定：{formatCount(offerCount)}社
+          </span>
+          ｜
+          <span className="text-gray-500 dark:text-gray-400">
+            落選：{formatCount(rejectedCount)}社
+          </span>
+        </p>
       </div>
 
       {isFormOpen && (
